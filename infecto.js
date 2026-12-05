@@ -138,4 +138,19 @@ window.DADOS_MODULO = [
       "Estadiamento Dengue: Grupo A (sem sinais de alarme, sem comorbidades, Prova do Laço negativa); Grupo B (sangramento espontâneo de pele/petéquias, Prova do Laço positiva, comorbidades ou risco social); Grupo C (Sinais de Alarme presentes); Grupo D (Choque grave, sangramento grave ou disfunção grave de órgãos)."
     ],
     A: [
-      "Outras endemias cobradas: Febre Amarela (febre + icterícia + sinal de Faget — bradicardia relativa; vacina dose única aos 9 meses); Leptospirose (exposição à água/lama de enchente, icterícia rubínica/alaranjada, sufusão conjuntival e dor intensa em panturrilhas); Leishmaniose Vis
+      "Outras endemias cobradas: Febre Amarela (febre + icterícia + sinal de Faget — bradicardia relativa; vacina dose única aos 9 meses); Leptospirose (exposição à água/lama de enchente, icterícia rubínica/alaranjada, sufusão conjuntival e dor intensa em panturrilhas); Leishmaniose Visceral/Calazar (febre prolongada, hepatoesplenomegalia volumosa, pancitopenia; vetor mosquito-palha Lutzomyia longipalpis)."
+    ],
+    P: [
+      "Hidratação na Dengue (conduta salvadora): Grupo A = VO domiciliar 60 mL/kg/dia (1/3 soro oral + 2/3 líquidos caseiros); Grupo B = VO supervisionada na unidade enquanto aguarda hemograma; Grupo C = internação + hidratação EV 10 mL/kg na 1ª hora (SF 0,9%); Grupo D = UTI + expansão rápida EV 20 mL/kg em até 20 minutos.",
+      "PROIBIDO na Dengue: Ácido Acetilsalicílico (AAS) e Anti-inflamatórios Não Esteroidais (AINEs — ibuprofeno, diclofenaco) pelo risco de hemorragia e Síndrome de Reye."
+    ],
+    foco: [
+      "Notificação compulsória: Dengue sem sinais de alarme = semanal; Óbito por dengue, Dengue grave, Febre Amarela, Malária extra-amazônica e Leptospirose = IMEDIATA (até 24h).",
+      "O período crítico da dengue ocorre quando a febre baixa (entre o 3º e o 7º dia), momento em que ocorre extravasamento plasmático e hemoconcentração (aumento do hematócrito)."
+    ],
+    pegadinhas: [
+      "Banca diz que o momento mais perigoso da dengue é durante o pico da febre alta: ERRADO — o choque e os sinais de alarme surgem na DEFERVERESCÊNCIA (queda da febre).",
+      "Na Prova do Laço, o manguito deve ser mantido na PRESSÃO ARTERIAL MÉDIA (não na sistólica)."
+    ]
+  }
+];
