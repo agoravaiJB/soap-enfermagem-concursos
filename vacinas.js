@@ -97,4 +97,53 @@ window.DADOS_MODULO = [
     O: [
       "Prazos após abertura do frasco multidose (mantido entre +2 °C e +8 °C): BCG = 6 horas | Febre Amarela = 6 horas | Tríplice Viral = 8 horas.",
       "Hepatite B, DTP, dT, VIP, Influenza: podem ser utilizadas até o fim do frasco ou prazo de validade do fabricante (desde que mantidas condições assépticas e temperatura adequada).",
-      "Vacinas que NÃO podem congelar (inativam e formam grumos irreversíveis): vacinas com adjuvante de alumínio (Pentavalente, Hepatite B, DTP, dT, d
+      "Vacinas que NÃO podem congelar (inativam e formam grumos irreversíveis): vacinas com adjuvante de alumínio (Pentavalente, Hepatite B, DTP, dT, dTpa, Pneumocócica, Meningocócica, HPV, VIP)."
+    ],
+    A: [
+      "Contraindicações Verdadeiras Gerais: 1) Reação anafilática grave (hipersensibilidade) a dose anterior ou componente da vacina; 2) Imunodeficiência grave (congênita, HIV com imunossupressão grave, quimioterapia, corticoide em dose imunossupressora ≥ 2 mg/kg/dia ou ≥ 20 mg/dia de prednisona por > 14 dias) e Gestantes para VACINAS VIVAS ATENUADAS.",
+      "Falsas Contraindicações (NÃO adiar vacina): resfriado comum/coriza sem febre alta, diarreia leve, uso de antibióticos, desnutrição, prematuridade (exceto BCG se peso < 2.000g), alergia não grave a ovo (para Tríplice Viral), histórico familiar de convulsão."
+    ],
+    P: [
+      "Queda de energia / Excursão de temperatura: manter a porta fechada, anotar hora e temperatura, transferir imunobiológicos para caixa térmica ambientada (+2 °C a +8 °C) se ultrapassar autonomia da câmara, colocar vacinas em QUARENTENA (não descartar nem aplicar!) e preencher formulário de alteração de temperatura para análise da vigilância.",
+      "ESAVI (Eventos Supostamente Atribuíveis à Vacinação ou Imunização): todo ESAVI grave (hospitalização, risco de morte, óbito, eventos inusitados) é de notificação IMEDIATA (até 24h) no e-SUS Notifica."
+    ],
+    foco: [
+      "Adiar vacinação apenas em caso de doença febril aguda moderada a grave (para não confundir sintomas da doença com reação vacinal).",
+      "BCG é adiada em recém-nascidos com peso inferior a 2 kg (aguardar atingir 2.000g)."
+    ],
+    pegadinhas: [
+      "Banca afirma que o enfermeiro deve jogar fora imediatamente as vacinas se a geladeira ficou em +12 °C por 2 horas: ERRADO — colocar sob suspeita/quarentena e aguardar parecer técnico do PNI.",
+      "Criança em uso de amoxicilina para otite sem febre pode vacinar normalmente (uso de antibiótico NÃO contraindica vacina)."
+    ]
+  },
+  {
+    area: "Saúde da Criança / ECA",
+    titulo: "Saúde da Criança (AIDPI / Puericultura) e Direitos no ECA",
+    referencia: "Caderno de Atenção Básica nº 33 / Estatuto da Criança e do Adolescente (Lei 8.069/90)",
+    S: [
+      "Puericultura (consultas mínimas no 1º ano de vida segundo MS): 7 consultas — 1ª semana, 1 mês, 2 meses, 4 meses, 6 meses, 9 meses e 12 meses (depois aos 18 e 24 meses, e anual).",
+      "Sinais gerais de perigo na criança (AIDPI): não consegue beber ou mamar, vomita tudo que ingere, apresenta convulsões ou está letárgica/inconsciente."
+    ],
+    O: [
+      "Triagem Neonatal Biológica (Teste do Pezinho): coletar idealmente entre o 3º e o 5º dia de vida (detecta Fenilcetonúria, Hipotireoidismo Congênito, Doença Falciforme/hemoglobinopatias, Fibrose Cística, Hiperplasia Adrenal Congênita e Deficiência de Biotinidase).",
+      "Outros testes neonatais obrigatórios: Teste do Olhinho (reflexo vermelho), Teste da Orelhinha (emissões otoacústicas), Teste do Coraçãozinho (oximetria de pulso entre 24h e 48h de vida — MSD e MI; normal ≥ 95% e diferença < 3%) e Teste da Linguinha.",
+      "Aleitamento Materno: exclusivo até os 6 meses (sem água, chá ou outros alimentos) e complementado até 2 anos ou mais."
+    ],
+    A: [
+      "Avaliação do Crescimento (Caderneta da Criança): acompanhar curvas de Peso/Idade, Estatura/Idade, IMC/Idade e Perímetro Cefálico em escores-Z (entre -2 e +2 = eutrofia/adequado).",
+      "Marcos do Desenvolvimento: sorriso social (2 meses), sustenta a cabeça (3–4 meses), senta sem apoio (6–7 meses), anda sem apoio (12–15 meses)."
+    ],
+    P: [
+      "ECA (Lei 8.069/1990 — Art. 10 e 12): hospitais e estabelecimentos de saúde devem manter registro das atividades desenvolvidas por 18 anos, identificar o RN mediante registro de sua impressão plantar e digital e da digital da mãe, e proporcionar condições para a permanência em tempo integral de um dos pais ou responsável nos casos de internação de criança ou adolescente.",
+      "Notificação Obrigatória de Violência (ECA Art. 13): casos de suspeita ou confirmação de castigo físico, tratamento cruel/degradante e maus-tratos contra criança ou adolescente devem ser obrigatoriamente comunicados ao Conselho Tutelar da respectiva localidade, sem prejuízo de outras providências legais."
+    ],
+    foco: [
+      "Segundo o ECA: Criança = pessoa até 12 anos de idade incompletos; Adolescente = entre 12 e 18 anos de idade.",
+      "Acompanhamento do crescimento e desenvolvimento na puericultura é atribuição compartilhada entre Enfermeiro e Médico na Atenção Básica."
+    ],
+    pegadinhas: [
+      "Banca troca o prazo de guarda dos prontuários/registros de nascimento no hospital pelo ECA: são 18 ANOS (e não 5 ou 10 anos).",
+      "Na suspeita de maus-tratos infantis, basta a SUSPEITA fundamentada para notificar ao Conselho Tutelar e ao SINAN (não exige prova pericial)."
+    ]
+  }
+];
