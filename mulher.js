@@ -100,4 +100,26 @@ window.DADOS_MODULO = [
       "Sinais de alerta na mama: nódulo fixo e geralmente indolor, retração de pele ('casca de laranja'), inversão mamilar recente, descarga papilar sanguinolenta ou cristalina ('água de rocha') unilateral e espontânea."
     ],
     O: [
-      "Exame Citopatológico (Papanicol
+      "Exame Citopatológico (Papanicolau): coleta dupla (ectocérvice com espátula de Ayre + endocérvice com escova endocervical) — deve conter células escamosas, glandulares e metaplásicas (junção escamocolunar — JEC).",
+      "População-alvo Colo do Útero: mulheres de 25 a 64 anos que já iniciaram atividade sexual; periodicidade trienal (a cada 3 anos) após 2 exames anuais consecutivos normais.",
+      "Rastreamento Câncer de Mama (MS/INCA): Mamografia bienal (a cada 2 anos) para mulheres de 50 a 69 anos (assintomáticas)."
+    ],
+    A: [
+      "Resultados Citopatológicos e Condutas (MS): ASC-US (atipias de significado indeterminado) = repetir citologia em 6 meses (≥ 30 anos) ou 12 meses (< 30 anos); se ≥ 25 anos e repetir alterado = colposcopia.",
+      "LSIL (lesão intraepitelial de baixo grau / HPV / NIC I) = repetir citologia em 6 meses (se mantiver alterado = colposcopia).",
+      "HSIL (lesão de alto grau / NIC II-III), ASC-H (não afasta alto grau) ou AGC (atipias glandulares) = encaminhar IMEDIATAMENTE para COLPOSCOPIA."
+    ],
+    P: [
+      "Orientação pré-coleta de Papanicolau: não usar duchas ou cremes vaginais e abster-se de relações sexuais nas 48h anteriores; não estar menstruada (pequeno sangramento não menstrual não impede a coleta).",
+      "Gestantes seguem a mesma recomendação de rastreamento (coleta apenas ectocervical ou sem aprofundar no canal; não há contraindicação)."
+    ],
+    foco: [
+      "Amostra insatisfatória na citologia: repetir em 6 a 12 semanas após corrigir o fator limitante (ex: tratar vaginite/atrofia).",
+      "Mulheres que nunca tiveram relação sexual (virgens) não devem ser submetidas ao rastreamento do câncer de colo do útero."
+    ],
+    pegadinhas: [
+      "Banca mistura faixa etária do INCA/MS com sociedades médicas: para o Ministério da Saúde, Mamografia de rastreamento é dos 50 aos 69 anos a cada 2 anos (não aos 40 anos).",
+      "LSIL e ASC-US NÃO vão direto para colposcopia na primeira alteração (repete-se o preventivo em 6 ou 12 meses); HSIL e ASC-H vão DIRETO para colposcopia."
+    ]
+  }
+];
