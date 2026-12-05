@@ -169,4 +169,66 @@
         P: [
           "Esquema Básico (≥ 10 anos): 2 meses de RHZE (Rifampicina, Isoniazida, Pirazinamida, Etambutol) + 4 meses de RH.",
           "TDO (Tratamento Diretamente Observado): mínimo de 24 doses observadas na fase de ataque e 48 na fase de manutenção.",
-          "Controle mensal com bacilos
+          "Controle mensal com baciloscopia de escarro (obrigatória no 2º, 4º e 6º meses) e avaliação de todos os contatos domiciliares."
+        ],
+        foco: [
+          "Precaução respiratória para AEROSSÓIS (máscara N95/PFF2 para o profissional; máscara cirúrgica para o paciente em deslocamento).",
+          "Notificação compulsória semanal (SINAN)."
+        ],
+        pegadinhas: [
+          "Banca troca 'aerossóis' por 'gotículas' — TB transmite-se por AEROSSÓIS.",
+          "Tempo de tosse para Sintomático Respiratório: 3 semanas na população geral, mas qualquer tempo em grupos de risco (PVHIV, presídios, rua)."
+        ]
+      }
+    ];
+
+    function renderCards() {
+      const term = document.getElementById("searchInput").value.toLowerCase();
+      const area = document.getElementById("areaFilter").value;
+      const container = document.getElementById("cardsContainer");
+      container.innerHTML = "";
+
+      const filtered = protocolos.filter(p => {
+        const matchArea = area === "TODOS" || p.area === area;
+        const fullText = JSON.stringify(p).toLowerCase();
+        return matchArea && fullText.includes(term);
+      });
+
+      filtered.forEach((p, idx) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="card-header">
+            <div>
+              <span class="badge">${p.area}</span>
+              <h2 class="card-title">${p.titulo}</h2>
+              <small style="color: var(--muted)">Fonte: ${p.referencia}</small>
+            </div>
+            <button class="btn-copy" onclick="copySoap(${idx})">📋 Copiar Resumo</button>
+          </div>
+          <div class="soap-grid">
+            <div class="soap-box s"><span class="soap-label">S — Subjetivo (Gatilhos do Enunciado)</span><ul>${p.S.map(i => `<li>${i}</li>`).join("")}</ul></div>
+            <div class="soap-box o"><span class="soap-label">O — Objetivo (Parâmetros & Exames)</span><ul>${p.O.map(i => `<li>${i}</li>`).join("")}</ul></div>
+            <div class="soap-box a"><span class="soap-label">A — Avaliação (Classificação & Risco)</span><ul>${p.A.map(i => `<li>${i}</li>`).join("")}</ul></div>
+            <div class="soap-box p"><span class="soap-label">P — Plano (Conduta de Enfermagem)</span><ul>${p.P.map(i => `<li>${i}</li>`).join("")}</ul></div>
+          </div>
+          <div class="extras">
+            <div class="focus-box"><h4>🎯 Foco da Banca</h4><ul>${p.foco.map(i => `<li>${i}</li>`).join("")}</ul></div>
+            <div class="trap-box"><h4>⚠️ Pegadinhas Clássicas</h4><ul>${p.pegadinhas.map(i => `<li>${i}</li>`).join("")}</ul></div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function copySoap(index) {
+      const p = protocolos[index];
+      const text = `*${p.titulo} (${p.area})*\n\n*S:* ${p.S.join(" ")}\n*O:* ${p.O.join(" ")}\n*A:* ${p.A.join(" ")}\n*P:* ${p.P.join(" ")}\n\n*Pegadinhas:* ${p.pegadinhas.join(" ")}`;
+      navigator.clipboard.writeText(text);
+      alert("Resumo copiado! Pronto para colar no Anki ou WhatsApp.");
+    }
+
+    renderCards();
+  </script>
+</body>
+</html>
