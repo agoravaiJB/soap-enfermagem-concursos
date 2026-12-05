@@ -1,1 +1,172 @@
-https://github.com/agoravaiJB/soap-enfermagem-concursos.git
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOAP Enfermagem — Foco Concursos</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #0f766e;
+      --s-color: #2563eb;
+      --o-color: #059669;
+      --a-color: #d97706;
+      --p-color: #dc2626;
+      --trap-bg: #fef2f2;
+      --trap-border: #fecaca;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
+    .container { max-width: 900px; margin: 0 auto; }
+    header { background: var(--primary); color: #fff; padding: 20px; border-radius: 12px; margin-bottom: 16px; }
+    header h1 { margin: 0 0 6px; font-size: 1.4rem; }
+    header p { margin: 0; font-size: 0.9rem; opacity: 0.9; }
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+    input[type="text"], select {
+      padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; background: #fff;
+    }
+    input[type="text"] { flex: 1; min-width: 220px; }
+    .card {
+      background: var(--card); border-radius: 12px; padding: 18px; margin-bottom: 18px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06); border-top: 5px solid var(--primary);
+    }
+    .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .badge { background: #ccfbf1; color: #0f766e; padding: 4px 10px; border-radius: 20px; font-size: 0.78rem; font-weight: 700; }
+    .card-title { margin: 6px 0 0; font-size: 1.25rem; }
+    .btn-copy {
+      background: #e2e8f0; border: none; padding: 8px 12px; border-radius: 8px; cursor: pointer;
+      font-weight: 600; font-size: 0.85rem; color: #334155;
+    }
+    .btn-copy:active { background: #cbd5e1; }
+    .soap-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .soap-box { border-left: 4px solid #ccc; padding: 10px 12px; background: #f8fafc; border-radius: 0 8px 8px 0; }
+    .soap-box.s { border-color: var(--s-color); }
+    .soap-box.o { border-color: var(--o-color); }
+    .soap-box.a { border-color: var(--a-color); }
+    .soap-box.p { border-color: var(--p-color); }
+    .soap-label { font-weight: 800; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 6px; display: block; }
+    .s .soap-label { color: var(--s-color); }
+    .o .soap-label { color: var(--o-color); }
+    .a .soap-label { color: var(--a-color); }
+    .p .soap-label { color: var(--p-color); }
+    ul { margin: 0; padding-left: 18px; }
+    li { margin-bottom: 4px; font-size: 0.92rem; line-height: 1.4; }
+    .extras { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-top: 12px; }
+    .trap-box { background: var(--trap-bg); border: 1px solid var(--trap-border); padding: 12px; border-radius: 8px; }
+    .trap-box h4 { margin: 0 0 6px; color: #991b1b; font-size: 0.9rem; }
+    .focus-box { background: #eff6ff; border: 1px solid #bfdbfe; padding: 12px; border-radius: 8px; }
+    .focus-box h4 { margin: 0 0 6px; color: #1e40af; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🩺 SOAP Enfermagem — Foco Concursos</h1>
+      <p>Protocolos do Ministério da Saúde estruturados para revisão rápida e resolução de questões.</p>
+    </header>
+
+    <div class="controls">
+      <input type="text" id="searchInput" placeholder="Buscar tema, sintoma, parâmetro ou pegadinha..." oninput="renderCards()" />
+      <select id="areaFilter" onchange="renderCards()">
+        <option value="TODOS">Todas as Áreas</option>
+        <option value="Atenção Básica">Atenção Básica / Crônicas</option>
+        <option value="Saúde da Mulher">Saúde da Mulher / Obstetrícia</option>
+        <option value="Vigilância / Infecto">Vigilância / Infectocontagiosas</option>
+      </select>
+    </div>
+
+    <div id="cardsContainer"></div>
+  </div>
+
+  <script>
+    const protocolos = [
+      {
+        area: "Atenção Básica",
+        titulo: "Hipertensão Arterial Sistêmica (HAS)",
+        referencia: "Caderno de Atenção Básica nº 37 / Diretrizes Brasileiras de HAS",
+        S: [
+          "Geralmente assintomática ('doença silenciosa').",
+          "Queixas inespecíficas em crises: cefaleia occipital, tontura, escotomas, zumbido.",
+          "Investigar adesão medicamentosa, consumo de sódio, etilismo, tabagismo e sedentarismo."
+        ],
+        O: [
+          "Diagnóstico no consultório: PAS ≥ 140 mmHg e/ou PAD ≥ 90 mmHg em pelo menos duas ocasiões diferentes.",
+          "MRPA (Residencial): média ≥ 130 x 80 mmHg | MAPA (24h): média ≥ 130 x 80 mmHg.",
+          "Manguito adequado: bolsa de borracha deve cobrir 40% da circunferência e 80% a 100% do comprimento do braço.",
+          "Exames mínimos: Urina tipo 1, Potássio, Creatinina (TFG), Glicemia jejum, Perfil lipídico, Ácido úrico e ECG."
+        ],
+        A: [
+          "Pré-hipertensão: PAS 130–139 ou PAD 85–89 mmHg.",
+          "Estágio 1: 140–159 / 90–99 | Estágio 2: 160–179 / 100–109 | Estágio 3: ≥ 180 / ≥ 110 mmHg.",
+          "Urgência Hipertensiva (PA ≥ 180x120 SEM lesão de órgão-alvo) x Emergência Hipertensiva (COM lesão aguda de órgão-alvo)."
+        ],
+        P: [
+          "MEV (Mudança de Estilo de Vida) para todos: restrição de sódio (< 2g/dia ou 5g de sal), dieta DASH, atividade física aeróbica.",
+          "Consulta de Enfermagem: estratificação de risco cardiovascular (Framingham) e renovação de receita conforme protocolo local.",
+          "Emergência hipertensiva: encaminhar imediatamente ao serviço de urgência (redução gradual da PAM, nunca abrupta)."
+        ],
+        foco: [
+          "Repouso de 3 a 5 minutos antes da aferição; bexiga vazia; sem café/exercício/cigarro nos 30 min anteriores.",
+          "Braço apoiado na altura do coração, pernas descruzadas."
+        ],
+        pegadinhas: [
+          "Banca troca 'Urgência' por 'Emergência': na Urgência NÃO há lesão aguda de órgão-alvo e trata-se com anti-hipertensivo oral.",
+          "Manguito muito estreito/curto superestima a PA (falso diagnóstico de hipertensão)."
+        ]
+      },
+      {
+        area: "Saúde da Mulher",
+        titulo: "Pré-Natal de Baixo Risco",
+        referencia: "Caderno de Atenção Básica nº 32 — Atenção ao Pré-Natal de Baixo Risco",
+        S: [
+          "Atraso menstrual, náuseas, vômitos, polaciúria, mastalgia, fadiga.",
+          "Calcular DUM (Data da Última Menstruação) para definir Idade Gestacional (IG) e DPP (Regra de Naegele: +7 dias, -3 meses)."
+        ],
+        O: [
+          "Mínimo de 6 consultas: mensais até 28ª semana, quinzenais da 28ª à 36ª semana, semanais da 36ª à 41ª semana.",
+          "Altura Uterina (AU): palpável acima da sínfise púbica a partir da 12ª semana; na cicatriz umbilical na 20ª semana.",
+          "BCF: audível com Sonar Doppler a partir de 10–12 semanas (normal: 110 a 160 bpm)."
+        ],
+        A: [
+          "Gestação de Risco Habitual (pode ser acompanhada integralmente pelo Enfermeiro de forma intercalada com o médico).",
+          "Sinais de alerta para encaminhamento ao Alto Risco: sangramento vaginal, PA ≥ 140x90 mmHg, perda de líquido, ausência de movimentação fetal."
+        ],
+        P: [
+          "Suplementação: Ácido fólico (400 mcg/dia — idealmente 60 dias antes da concepção até o fim do 1º trimestre) + Sulfato ferroso (40 mg de ferro elementar/dia até 3 meses pós-parto).",
+          "Vacinas indicadas: dTpa (a partir da 20ª semana em TODA gestação), Hepatite B, Influenza e COVID-19.",
+          "Solicitar exames de 1º, 2º e 3º trimestres (Tipagem/Rh, Coombs indireto se Rh-, Hemograma, Glicemia jejum, TOTG 75g entre 24–28 sem, HIV, Sífilis, Hep B/C, Toxoplasmose, Urina/Urocultura)."
+        ],
+        foco: [
+          "Não existe alta do pré-natal: consultas seguem semanalmente até o parto (encaminhar se atingir 41 semanas).",
+          "Teste rápido de Sífilis e HIV deve ser feito na 1ª consulta e repetido no 3º trimestre."
+        ],
+        pegadinhas: [
+          "Banca diz que o Enfermeiro não pode acompanhar pré-natal de baixo risco: ERRADO (amparado pela Lei do Exercício Profissional e MS).",
+          "Vacina dTpa deve ser feita em TODA gestação (a partir da 20ª semana), mesmo que a gestante já tenha esquema completo anterior."
+        ]
+      },
+      {
+        area: "Vigilância / Infecto",
+        titulo: "Tuberculose Pulmonar (Acompanhamento APS)",
+        referencia: "Manual de Recomendações para o Controle da Tuberculose no Brasil (MS)",
+        S: [
+          "Sintomático Respiratório (SR): tosse por 3 semanas ou mais (na população geral).",
+          "Populações vulneráveis (privados de liberdade, pessoas em situação de rua, indígenas, PVHIV): investigar tosse com QUALQUER duração.",
+          "Febre vespertina, sudorese noturna, emagrecimento e hiporexia."
+        ],
+        O: [
+          "Diagnóstico: Teste Rápido Molecular (TRM-TB / GeneXpert) + Baciloscopia de escarro (2 amostras: 1ª na consulta, 2ª ao acordar).",
+          "Radiografia de tórax e cultura com teste de sensibilidade.",
+          "Ofertar testagem para HIV a todo paciente diagnosticado com TB."
+        ],
+        A: [
+          "Caso confirmado de TB pulmonar bacilífera (transmissível por aerossóis).",
+          "Monitorar hepatotoxicidade medicamentosa (icterícia, vômitos persistentes, elevação de transaminases)."
+        ],
+        P: [
+          "Esquema Básico (≥ 10 anos): 2 meses de RHZE (Rifampicina, Isoniazida, Pirazinamida, Etambutol) + 4 meses de RH.",
+          "TDO (Tratamento Diretamente Observado): mínimo de 24 doses observadas na fase de ataque e 48 na fase de manutenção.",
+          "Controle mensal com bacilos
